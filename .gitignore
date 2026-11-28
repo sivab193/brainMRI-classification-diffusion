@@ -11,5 +11,7 @@ results/
 cache/
 synthetic/
 *.npz
+*.zip
+counterfactuals_khoa/
 CODE_VERSION
 .DS_Store

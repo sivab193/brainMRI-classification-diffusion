@@ -30,7 +30,25 @@ The local CPU checkpoint inference differs from Colab's saved B1 predictions on 
 
 Full tables and plots are in `results/orientation_B1_seed0/` and `results/orientation_B1_effnet_5seed/`. The lower sagittal accuracy is a useful shortcut check, but the orientation analysis is observational and should not be described as proof of a shortcut.
 
-## Pending
+## Counterfactual overlap
 
-- Counterfactual overlap awaits Khoa's `counterfactuals_*.npz`.
-- Raymond's final frozen test evaluation remains a separate team step.
+Khoa's ZIP contains eight NPZ files: constrained and unconstrained counterfactuals for four source-to-target class directions. Each file has `images`, `orig_images`, `masks`, `indices`, and `paths`; all images and masks are 512 × 512, all 20 indices per file are unique validation indices, and the paths match the cache. Every image in each file was analyzed (20/20). This is a selected counterfactual subset, not all 363 validation slices. The same 20 meningioma originals appear in both meningioma-to-glioma and meningioma-to-pituitary directions.
+
+Top-10% pixel IoU means use the saved B1 ResNet-18 seed-0 Grad-CAM maps, resized from 256 to 512 pixels to match Khoa's images. CF difference is `|counterfactual − original|`. The summaries provide means and standard deviations, not confidence intervals.
+
+| Direction | Mode | n | Grad-CAM / CF difference | Grad-CAM / tumor mask | CF difference / tumor mask |
+|---|---|---:|---:|---:|---:|
+| Glioma → meningioma | Constrained | 20 | 0.1286 | 0.1059 | 0.1079 |
+| Glioma → meningioma | Unconstrained | 20 | 0.0984 | 0.1059 | 0.0449 |
+| Meningioma → glioma | Constrained | 20 | 0.1597 | 0.1006 | 0.0941 |
+| Meningioma → glioma | Unconstrained | 20 | 0.1362 | 0.1006 | 0.0477 |
+| Meningioma → pituitary | Constrained | 20 | 0.1618 | 0.1006 | 0.0926 |
+| Meningioma → pituitary | Unconstrained | 20 | 0.1423 | 0.1006 | 0.0536 |
+| Pituitary → meningioma | Constrained | 20 | 0.0693 | 0.0746 | 0.1016 |
+| Pituitary → meningioma | Unconstrained | 20 | 0.0504 | 0.0746 | 0.0341 |
+
+For every row, the `iou_summary.csv`, `iou_summary.json`, and `gradcam_cf_mask_grid.png` are under `results/cf_overlap/cf_<direction>_lora_s05/<mode>/`. For example, the first figure is `results/cf_overlap/cf_gli_to_men_lora_s05/constrained/gradcam_cf_mask_grid.png`. The constrained CF differences overlap tumor masks more than the corresponding unconstrained differences in all four directions. This describes these selected images; it does not establish that the differences cause the classifier's decisions.
+
+## Pending team work
+
+Raymond's final frozen test evaluation remains a separate team step after Swasti's written Phase 2 freeze confirmation and checkpoints.
