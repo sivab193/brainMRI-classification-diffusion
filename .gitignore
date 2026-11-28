@@ -4,6 +4,7 @@ runs/
 __pycache__/
 *.pt
 *.pth
+*.mat
 logs/
 results/
 # Preprocessed caches and synthetic sets contain the MRI images themselves: never commit them.
